@@ -1,6 +1,15 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  # Weekly run on the default branch so newly published advisories (bundle-audit, npm audit) fail CI
+  # even when nothing was pushed.
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
 
 jobs:
   backend:
