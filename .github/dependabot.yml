@@ -1,13 +1,29 @@
 # Opens pull requests when new versions come out. Rails and Gemini models retire quickly,
-# so staying current matters.
+# so staying current matters. Updates run monthly, one grouped PR per ecosystem;
+# major upgrades are done by hand because they need code changes.
 version: 2
 updates:
   - package-ecosystem: bundler
     directory: /backend
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /frontend
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]
